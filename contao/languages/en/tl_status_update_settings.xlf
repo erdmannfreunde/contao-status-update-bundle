@@ -19,6 +19,20 @@
         <source>Send an e-mail automatically when a status update is marked as completed.</source>
       </trans-unit>
 
+      <trans-unit id="tl_status_update_settings.notification_sender.0">
+        <source>Sender address</source>
+      </trans-unit>
+      <trans-unit id="tl_status_update_settings.notification_sender.1">
+        <source>Use an address of this website's domain, many servers reject other senders. If empty, the sender from the bundle configuration or the administrator e-mail address is used. Replies go to the administrator e-mail address.</source>
+      </trans-unit>
+
+      <trans-unit id="tl_status_update_settings.notification_sender_name.0">
+        <source>Sender name</source>
+      </trans-unit>
+      <trans-unit id="tl_status_update_settings.notification_sender_name.1">
+        <source>Optional name shown as the sender.</source>
+      </trans-unit>
+
       <trans-unit id="tl_status_update_settings.notification_subject.0">
         <source>Subject</source>
       </trans-unit>

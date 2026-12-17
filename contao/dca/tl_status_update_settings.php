@@ -60,7 +60,7 @@ $GLOBALS['TL_DCA']['tl_status_update_settings'] = [
     ],
 
     'subpalettes' => [
-        'enable_notifications' => 'notification_subject,notification_body,notification_recipients',
+        'enable_notifications' => 'notification_sender,notification_sender_name,notification_subject,notification_body,notification_recipients',
     ],
 
     'fields' => [
@@ -76,6 +76,20 @@ $GLOBALS['TL_DCA']['tl_status_update_settings'] = [
             'inputType' => 'checkbox',
             'eval' => ['submitOnChange' => true, 'tl_class' => 'w50'],
             'sql' => ['type' => 'boolean', 'default' => false],
+        ],
+        'notification_sender' => [
+            'label' => &$GLOBALS['TL_LANG']['tl_status_update_settings']['notification_sender'],
+            'exclude' => true,
+            'inputType' => 'text',
+            'eval' => ['rgxp' => 'email', 'maxlength' => 255, 'decodeEntities' => true, 'tl_class' => 'clr w50'],
+            'sql' => "varchar(255) NOT NULL default ''",
+        ],
+        'notification_sender_name' => [
+            'label' => &$GLOBALS['TL_LANG']['tl_status_update_settings']['notification_sender_name'],
+            'exclude' => true,
+            'inputType' => 'text',
+            'eval' => ['maxlength' => 255, 'decodeEntities' => true, 'tl_class' => 'w50'],
+            'sql' => "varchar(255) NOT NULL default ''",
         ],
         'notification_subject' => [
             'label' => &$GLOBALS['TL_LANG']['tl_status_update_settings']['notification_subject'],

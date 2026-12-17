@@ -31,6 +31,18 @@ class Configuration implements ConfigurationInterface
             ->thenInvalid('Die feed_url muss mit https:// beginnen (angegeben: %s).')
             ->end()
             ->end()
+            ->scalarNode('sender')
+            ->defaultNull()
+            ->info('Absenderadresse der Abschluss-Mail, wenn in den Einstellungen keine hinterlegt ist. Leer = Administrator-E-Mail-Adresse.')
+            ->validate()
+            ->ifTrue(static fn ($address): bool => null !== $address && false === filter_var($address, FILTER_VALIDATE_EMAIL))
+            ->thenInvalid('Der sender muss eine gültige E-Mail-Adresse sein (angegeben: %s).')
+            ->end()
+            ->end()
+            ->scalarNode('sender_name')
+            ->defaultNull()
+            ->info('Absendername zu sender.')
+            ->end()
             ->end()
         ;
 

@@ -13,6 +13,7 @@ declare(strict_types=1);
 namespace ErdmannFreunde\ContaoStatusUpdateBundle\DependencyInjection;
 
 use ErdmannFreunde\ContaoStatusUpdateBundle\Feed\FeedSynchronizer;
+use ErdmannFreunde\ContaoStatusUpdateBundle\Mailer\NotificationMailer;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Extension\Extension;
@@ -28,6 +29,10 @@ class ErdmannFreundeContaoStatusUpdateExtension extends Extension
         $loader->load('services.yaml');
 
         $container->getDefinition(FeedSynchronizer::class)->setArgument('$feedUrl', $config['feed_url']);
+        $container->getDefinition(NotificationMailer::class)
+            ->setArgument('$sender', $config['sender'])
+            ->setArgument('$senderName', $config['sender_name'])
+        ;
     }
 
     public function getAlias(): string
