@@ -84,6 +84,7 @@ Die Einstellungen sind über das Zahnrad-Icon oben rechts in der Status-Updates-
 Verfügbare Felder:
 
 - **E-Mail-Benachrichtigung aktivieren**: Master-Schalter. Wenn aus, wird nichts versendet.
+- **Absender-E-Mail** / **Absendername**: Absender der Mail (siehe „Absender“ unten).
 - **Betreff**: Betreff der Mail. Unterstützt die Platzhalter `##title##`, `##date##`, `##description##`.
 - **Nachricht**: HTML-Body der Mail (TinyMCE). Unterstützt dieselben Platzhalter sowie Contao-Insert-Tags.
 - **Empfänger**: Mehrfach-Auswahl aller Backend-Benutzer. Der aktuell angemeldete Benutzer wird **immer automatisch** ergänzt – auch wenn niemand sonst angehakt ist.
@@ -92,9 +93,26 @@ Verfügbare Felder:
 
 - Der Versand läuft pro Status-Update **genau einmal** (Flag `notification_sent`). Auch wenn der Status zwischendurch wieder geöffnet und erneut abgeschlossen wird, geht keine zweite Mail raus.
 - Der Versand erfolgt über die in Contao konfigurierte Standard-Versandart (Symfony `MailerInterface`, gesteuert über `MAILER_DSN`).
-- Als Absenderadresse wird die unter „System → Einstellungen → Administrator-E-Mail-Adresse" hinterlegte Adresse verwendet.
+- Absender siehe „Absender“ unten.
 - Backend-Benutzer ohne hinterlegte E-Mail-Adresse oder mit ungültiger Adresse werden übersprungen.
 - Insert-Tags in den Settings (z.B. `{{date}}`) werden ausgewertet; Insert-Tags in nutzergenerierten Status-Update-Feldern (Titel/Beschreibung) werden bewusst **nicht** ausgewertet, um eine Insert-Tag-Injection durch Editoren mit eingeschränkten Rechten zu verhindern.
+
+### Absender
+
+Viele Server verschicken nur Mails mit einem Absender der eigenen Domain. Die Administrator-E-Mail-Adresse ist aber oft die der betreuenden Agentur. Der Absender wird deshalb in dieser Reihenfolge bestimmt:
+
+1. **Absender-E-Mail** und **Absendername** in den Einstellungen
+2. `sender` und `sender_name` in der `config/config.yaml`, praktisch zum Deployen mit dem Projekt:
+
+   ```yaml
+   erdmannfreunde_contao_status_update:
+       sender: 'no-reply@example.com'
+       sender_name: 'Website Example'
+   ```
+
+3. die Administrator-E-Mail-Adresse aus „System → Einstellungen“ (wie bis Version 1.5.2)
+
+Weicht der Absender von der Administrator-E-Mail-Adresse ab, wird diese als Antwortadresse (Reply-To) gesetzt. Antworten landen also weiterhin dort.
 
 ## Frontend-Anzeige
 

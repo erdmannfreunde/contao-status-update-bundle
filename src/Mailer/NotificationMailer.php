@@ -21,6 +21,7 @@ use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\Mailer\MailerInterface;
+use Symfony\Component\Mime\Address;
 use Symfony\Component\Mime\Email;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
@@ -36,6 +37,8 @@ class NotificationMailer
         private readonly Security $security,
         private readonly ContaoFramework $framework,
         private readonly TranslatorInterface $translator,
+        private readonly string|null $sender = null,
+        private readonly string|null $senderName = null,
     ) {
     }
 
@@ -68,8 +71,11 @@ class NotificationMailer
 
         [$subject, $body] = $this->renderMessage($settings, $update);
 
+        $from = $this->getFromAddress($settings);
+        $adminEmail = (string) $this->framework->getAdapter(Config::class)->get('adminEmail');
+
         $email = (new Email())
-            ->from($this->getFromAddress())
+            ->from($from)
             ->subject(StringUtil::decodeEntities($subject))
             ->html($body)
             ->text(trim(StringUtil::decodeEntities(strip_tags($body))))
@@ -79,17 +85,36 @@ class NotificationMailer
             $email->addTo($address);
         }
 
+        // Replies still reach the administrator when the mail is sent from a domain
+        // address of the website
+        if ('' !== $adminEmail && strcasecmp($adminEmail, $from->getAddress())) {
+            $email->replyTo($adminEmail);
+        }
+
         $this->mailer->send($email);
     }
 
-    private function getFromAddress(): string
+    /**
+     * Many servers only accept senders of the website's own domain, so the
+     * administrator address (often the agency's) is only the last resort.
+     *
+     * @param array<string, mixed> $settings
+     */
+    private function getFromAddress(array $settings): Address
     {
-        $this->framework->initialize();
-        $config = $this->framework->getAdapter(Config::class);
+        $address = (string) ($settings['notification_sender'] ?? '');
 
-        $address = (string) $config->get('adminEmail');
+        if ('' !== $address) {
+            return new Address($address, (string) ($settings['notification_sender_name'] ?? ''));
+        }
 
-        return '' !== $address ? $address : 'no-reply@localhost';
+        if (null !== $this->sender && '' !== $this->sender) {
+            return new Address($this->sender, (string) $this->senderName);
+        }
+
+        $address = (string) $this->framework->getAdapter(Config::class)->get('adminEmail');
+
+        return new Address('' !== $address ? $address : 'no-reply@localhost');
     }
 
     /**

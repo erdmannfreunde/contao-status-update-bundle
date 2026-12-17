@@ -24,6 +24,24 @@
         <target>Beim Markieren eines Status-Updates als abgeschlossen automatisch eine E-Mail versenden.</target>
       </trans-unit>
 
+      <trans-unit id="tl_status_update_settings.notification_sender.0">
+        <source>Sender address</source>
+        <target>Absender-E-Mail</target>
+      </trans-unit>
+      <trans-unit id="tl_status_update_settings.notification_sender.1">
+        <source>Use an address of this website's domain, many servers reject other senders. If empty, the sender from the bundle configuration or the administrator e-mail address is used. Replies go to the administrator e-mail address.</source>
+        <target>Eine Adresse der Domain dieser Website verwenden, viele Server lehnen andere Absender ab. Leer = Absender aus der Bundle-Konfiguration bzw. die Administrator-E-Mail-Adresse. Antworten gehen an die Administrator-E-Mail-Adresse.</target>
+      </trans-unit>
+
+      <trans-unit id="tl_status_update_settings.notification_sender_name.0">
+        <source>Sender name</source>
+        <target>Absendername</target>
+      </trans-unit>
+      <trans-unit id="tl_status_update_settings.notification_sender_name.1">
+        <source>Optional name shown as the sender.</source>
+        <target>Optionaler Name, der als Absender angezeigt wird.</target>
+      </trans-unit>
+
       <trans-unit id="tl_status_update_settings.notification_subject.0">
         <source>Subject</source>
         <target>Betreff</target>
